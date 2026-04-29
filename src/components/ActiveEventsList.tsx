@@ -25,9 +25,16 @@ export function ActiveEventsList({ events }: ActiveEventsListProps) {
           activeEvents.map((event) => (
             <div key={event.key} className="panel-flat flex items-start gap-3" style={{ borderColor: 'color-mix(in oklch, var(--success) 28%, var(--line))' }}>
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--success)' }} />
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-primary font-semibold">{event.label}</h3>
                 <p className="text-secondary mt-1 text-sm leading-6">{event.description}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="badge">{event.rollout}% rollout</span>
+                  <span className="badge badge-success">+{event.projectedLift.toFixed(1)}% lift</span>
+                </div>
+                <p className="text-tertiary mt-3 text-xs leading-5">
+                  Keys: {event.configKeys.join(', ')}
+                </p>
               </div>
             </div>
           ))

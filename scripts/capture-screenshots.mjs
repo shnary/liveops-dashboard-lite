@@ -18,9 +18,6 @@ async function capture(name, viewport, theme) {
   await page.close();
 }
 
-await capture('dashboard-desktop-dark', { width: 1440, height: 1100 }, 'dark');
 await capture('dashboard-desktop-light', { width: 1440, height: 1100 }, 'light');
-await capture('dashboard-mobile-dark', { width: 390, height: 1200 }, 'dark');
-await capture('dashboard-mobile-light', { width: 390, height: 1200 }, 'light');
 
 await browser.close();

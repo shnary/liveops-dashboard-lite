@@ -1,15 +1,15 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { Search, UserRound } from 'lucide-react';
+import { Search, ShieldCheck, UserRound } from 'lucide-react';
 import type { Player } from '../types';
 
 interface PlayerLookupProps {
   players: Player[];
+  onReviewPlayer: (player: Player) => void;
 }
 
-export function PlayerLookup({ players }: PlayerLookupProps) {
+export function PlayerLookup({ players, onReviewPlayer }: PlayerLookupProps) {
   const [query, setQuery] = useState('CBW-1024');
   const [searchedId, setSearchedId] = useState('CBW-1024');
-  const [isLoading, setIsLoading] = useState(false);
 
   const player = useMemo(
     () => players.find((record) => record.id.toLowerCase() === searchedId.trim().toLowerCase()),
@@ -18,12 +18,7 @@ export function PlayerLookup({ players }: PlayerLookupProps) {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setIsLoading(true);
-
-    window.setTimeout(() => {
-      setSearchedId(query);
-      setIsLoading(false);
-    }, 520);
+    setSearchedId(query);
   };
 
   return (
@@ -44,38 +39,46 @@ export function PlayerLookup({ players }: PlayerLookupProps) {
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Try CBW-1024"
           className="field flex-1"
+          aria-label="Player ID"
         />
-        <button
-          type="submit"
-          disabled={isLoading}
-          className="primary-button"
-        >
+        <button type="submit" className="primary-button">
           <Search className="h-4 w-4" />
-          {isLoading ? 'Searching' : 'Search'}
+          Search
         </button>
       </form>
 
       <div className="panel-flat mt-5">
-        {isLoading ? (
-          <div className="space-y-3">
-            <div className="skeleton h-4 w-40 animate-pulse rounded" />
-            <div className="grid grid-cols-2 gap-3">
-              <div className="skeleton h-14 animate-pulse rounded" />
-              <div className="skeleton h-14 animate-pulse rounded" />
-            </div>
-          </div>
-        ) : player ? (
+        {player ? (
           <div>
             <div className="flex items-center justify-between gap-3">
-              <h3 className="text-primary font-semibold">{player.id}</h3>
-              <span className="badge badge-accent">
-                Level {player.level}
+              <div>
+                <h3 className="text-primary font-semibold">{player.displayName}</h3>
+                <p className="text-tertiary mt-1 text-xs">{player.id}</p>
+              </div>
+              <span className={`badge ${player.accountState === 'healthy' ? 'badge-success' : 'badge-warning'}`}>
+                {player.accountState}
               </span>
             </div>
             <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
+                <dt className="text-tertiary">Level</dt>
+                <dd className="text-primary mt-1 font-semibold">{player.level}</dd>
+              </div>
+              <div>
                 <dt className="text-tertiary">Coins</dt>
                 <dd className="text-primary mt-1 font-semibold">{player.coins.toLocaleString()}</dd>
+              </div>
+              <div>
+                <dt className="text-tertiary">Gems</dt>
+                <dd className="text-primary mt-1 font-semibold">{player.gems.toLocaleString()}</dd>
+              </div>
+              <div>
+                <dt className="text-tertiary">Lifetime spend</dt>
+                <dd className="text-primary mt-1 font-semibold">${player.lifetimeSpend.toFixed(2)}</dd>
+              </div>
+              <div>
+                <dt className="text-tertiary">Segment</dt>
+                <dd className="text-primary mt-1 font-semibold">{player.segment}</dd>
               </div>
               <div>
                 <dt className="text-tertiary">Country</dt>
@@ -86,10 +89,21 @@ export function PlayerLookup({ players }: PlayerLookupProps) {
                 <dd className="text-primary mt-1 font-semibold">{player.lastLogin}</dd>
               </div>
             </dl>
+            {player.riskFlags.length > 0 ? (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {player.riskFlags.map((flag) => (
+                  <span key={flag} className="badge badge-warning">{flag}</span>
+                ))}
+              </div>
+            ) : null}
+            <button type="button" className="secondary-button mt-5 w-full" onClick={() => onReviewPlayer(player)}>
+              <ShieldCheck className="h-4 w-4" />
+              Add Review Note
+            </button>
           </div>
         ) : (
           <p className="text-secondary text-sm leading-6">
-            No mock player found for <span className="text-primary font-semibold">{searchedId || 'empty search'}</span>.
+            No player record found for <span className="text-primary font-semibold">{searchedId || 'empty search'}</span>.
           </p>
         )}
       </div>

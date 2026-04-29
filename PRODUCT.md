@@ -10,7 +10,7 @@ Indie mobile game developers and small studio operators who need a fast read on 
 
 ## Product Purpose
 
-LiveOps Dashboard Lite is a frontend prototype for monitoring basic game operations: daily activity, revenue movement, active event controls, player lookup, and event-impact simulation. Success means the app feels credible as an internal studio tool while staying lightweight enough to understand immediately.
+LiveOps Dashboard Lite is a local-first operations console for monitoring game health: daily activity, revenue movement, active event controls, player lookup, audience targeting, event-impact forecasting, and audit history. Success means the app feels credible as an internal studio tool while staying lightweight enough to understand immediately.
 
 ## Brand Personality
 
@@ -30,7 +30,7 @@ Use color as meaning: action, status, warning, success, and data emphasis.
 
 Keep the app dense enough for repeated use, but never cramped.
 
-Treat the prototype like a real studio surface, not a demo page.
+Treat the product like a real studio surface, not a demo page.
 
 ## Accessibility & Inclusion
 

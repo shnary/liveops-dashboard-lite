@@ -11,21 +11,22 @@ import type { RevenuePoint } from '../types';
 
 interface RevenueChartProps {
   data: RevenuePoint[];
-  simulated: boolean;
+  forecastEnabled: boolean;
 }
 
-export function RevenueChart({ data, simulated }: RevenueChartProps) {
+export function RevenueChart({ data, forecastEnabled }: RevenueChartProps) {
   return (
     <section className="panel">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
         <div>
           <p className="eyebrow">Revenue</p>
-          <h2 className="text-primary mt-2 text-xl font-semibold">Last 7 days</h2>
+          <h2 className="text-primary mt-2 text-xl font-semibold">Revenue health</h2>
+          <p className="text-secondary mt-2 text-sm">IAP revenue, payer count, and ARPDAU for the current operating week.</p>
         </div>
         <span
-          className={`badge w-fit transition duration-300 ${simulated ? 'badge-success' : ''}`}
+          className={`badge w-fit transition duration-300 ${forecastEnabled ? 'badge-success' : ''}`}
         >
-          {simulated ? 'Simulation applied' : 'Baseline trend'}
+          {forecastEnabled ? 'Forecast overlay' : 'Observed trend'}
         </span>
       </div>
 
@@ -54,7 +55,13 @@ export function RevenueChart({ data, simulated }: RevenueChartProps) {
                 borderRadius: 8,
                 color: 'var(--fg)',
               }}
-              formatter={(value) => [`$${Number(value).toLocaleString()}`, 'Revenue']}
+              formatter={(value, name, item) => {
+                const payload = item.payload as RevenuePoint;
+                return [
+                  `$${Number(value).toLocaleString()} | ${payload.payers} payers | $${payload.arpdau.toFixed(2)} ARPDAU`,
+                  name === 'forecastRevenue' ? 'Forecast' : 'Revenue',
+                ];
+              }}
             />
             <Area
               type="monotone"
@@ -65,6 +72,18 @@ export function RevenueChart({ data, simulated }: RevenueChartProps) {
               isAnimationActive
               animationDuration={650}
             />
+            {forecastEnabled ? (
+              <Area
+                type="monotone"
+                dataKey="forecastRevenue"
+                stroke="var(--success)"
+                strokeWidth={2}
+                fill="transparent"
+                strokeDasharray="5 5"
+                isAnimationActive
+                animationDuration={450}
+              />
+            ) : null}
           </AreaChart>
         </ResponsiveContainer>
       </div>

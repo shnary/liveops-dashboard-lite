@@ -4,7 +4,7 @@ import type { LiveEvent } from '../types';
 
 interface EventControlPanelProps {
   events: LiveEvent[];
-  onToggle: (key: LiveEvent['key']) => void;
+  onToggle: (event: LiveEvent) => void;
 }
 
 export function EventControlPanel({ events, onToggle }: EventControlPanelProps) {
@@ -31,9 +31,27 @@ export function EventControlPanel({ events, onToggle }: EventControlPanelProps) 
                   <h3 className="text-primary font-semibold">{event.label}</h3>
                   <p className="text-secondary mt-1 text-sm leading-6">{event.description}</p>
                 </div>
-                <ToggleSwitch checked={enabled} label={`Toggle ${event.label}`} onChange={() => onToggle(event.key)} />
+                <ToggleSwitch checked={enabled} label={`Toggle ${event.label}`} onChange={() => onToggle(event)} />
               </div>
-              <div className="mt-3 flex items-center justify-between gap-3 text-xs">
+              <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <dt className="text-tertiary">Window</dt>
+                  <dd className="text-primary mt-1 font-semibold">{event.startsAt} to {event.endsAt}</dd>
+                </div>
+                <div>
+                  <dt className="text-tertiary">Rollout</dt>
+                  <dd className="text-primary mt-1 font-semibold">{event.rollout}%</dd>
+                </div>
+                <div>
+                  <dt className="text-tertiary">Owner</dt>
+                  <dd className="text-primary mt-1 font-semibold">{event.owner}</dd>
+                </div>
+                <div>
+                  <dt className="text-tertiary">Lift estimate</dt>
+                  <dd className="text-primary mt-1 font-semibold">+{event.projectedLift.toFixed(1)}%</dd>
+                </div>
+              </dl>
+              <div className="mt-4 flex items-center justify-between gap-3 text-xs">
                 <span className="badge">
                   {event.audience}
                 </span>

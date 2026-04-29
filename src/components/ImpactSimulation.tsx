@@ -1,12 +1,16 @@
 import { Zap } from 'lucide-react';
+import type { LiveEvent } from '../types';
 
 interface ImpactSimulationProps {
-  simulated: boolean;
-  onSimulate: () => void;
+  forecastEnabled: boolean;
+  activeEvents: LiveEvent[];
+  onForecast: () => void;
   onReset: () => void;
 }
 
-export function ImpactSimulation({ simulated, onSimulate, onReset }: ImpactSimulationProps) {
+export function ImpactSimulation({ forecastEnabled, activeEvents, onForecast, onReset }: ImpactSimulationProps) {
+  const projectedLift = activeEvents.reduce((total, event) => total + event.projectedLift * (event.rollout / 100), 0);
+
   return (
     <section className="panel">
       <div className="flex items-center gap-3">
@@ -20,17 +24,17 @@ export function ImpactSimulation({ simulated, onSimulate, onReset }: ImpactSimul
       </div>
 
       <p className="text-secondary mt-4 text-sm leading-6">
-        Model a short promotional lift from active live events and preview the revenue spike.
+        Forecast the revenue effect of active events using rollout percentage and event lift estimates.
       </p>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
-          onClick={onSimulate}
+          onClick={onForecast}
           className="primary-button flex-1"
         >
           <Zap className="h-4 w-4" />
-          Simulate Event Impact
+          Apply Forecast
         </button>
         <button
           type="button"
@@ -44,13 +48,16 @@ export function ImpactSimulation({ simulated, onSimulate, onReset }: ImpactSimul
       <div
         className="panel-flat mt-5 transition duration-500"
         style={{
-          borderColor: simulated ? 'color-mix(in oklch, var(--success) 34%, var(--line))' : 'var(--line)',
-          background: simulated ? 'color-mix(in oklch, var(--success) 10%, var(--panel-muted))' : 'var(--panel-muted)',
+          borderColor: forecastEnabled ? 'color-mix(in oklch, var(--success) 34%, var(--line))' : 'var(--line)',
+          background: forecastEnabled ? 'color-mix(in oklch, var(--success) 10%, var(--panel-muted))' : 'var(--panel-muted)',
         }}
       >
-        <p className="text-secondary text-sm font-medium">Projected lift</p>
-        <p className="mt-2 text-3xl font-semibold transition duration-500" style={{ color: simulated ? 'var(--success)' : 'var(--fg)' }}>
-          {simulated ? '+66.4%' : '+0.0%'}
+        <p className="text-secondary text-sm font-medium">Projected active-event lift</p>
+        <p className="mt-2 text-3xl font-semibold transition duration-500" style={{ color: forecastEnabled ? 'var(--success)' : 'var(--fg)' }}>
+          +{projectedLift.toFixed(1)}%
+        </p>
+        <p className="text-tertiary mt-2 text-xs leading-5">
+          {activeEvents.length} active event{activeEvents.length === 1 ? '' : 's'} included.
         </p>
       </div>
     </section>

@@ -22,6 +22,7 @@ export function MetricCard({ metric }: MetricCardProps) {
         <div>
           <p className="text-secondary text-sm font-medium">{metric.label}</p>
           <p className="text-primary mt-3 text-3xl font-semibold tracking-normal">{metric.value}</p>
+          <p className="text-tertiary mt-2 text-xs leading-5">{metric.context}</p>
         </div>
         <span className={`badge ${toneClasses[metric.tone]}`}>
           <TrendIcon className="h-3.5 w-3.5" />
