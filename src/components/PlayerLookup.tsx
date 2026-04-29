@@ -1,5 +1,5 @@
 import { FormEvent, useMemo, useState } from 'react';
-import { Search, ShieldCheck, UserRound } from 'lucide-react';
+import { Coins, ReceiptText, Search, ShieldCheck, UserRound } from 'lucide-react';
 import type { Player } from '../types';
 
 interface PlayerLookupProps {
@@ -59,10 +59,15 @@ export function PlayerLookup({ players, onReviewPlayer }: PlayerLookupProps) {
                 {player.accountState}
               </span>
             </div>
+
             <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
                 <dt className="text-tertiary">Level</dt>
                 <dd className="text-primary mt-1 font-semibold">{player.level}</dd>
+              </div>
+              <div>
+                <dt className="text-tertiary">Lifetime spend</dt>
+                <dd className="text-primary mt-1 font-semibold">${player.lifetimeSpend.toFixed(2)}</dd>
               </div>
               <div>
                 <dt className="text-tertiary">Coins</dt>
@@ -73,10 +78,6 @@ export function PlayerLookup({ players, onReviewPlayer }: PlayerLookupProps) {
                 <dd className="text-primary mt-1 font-semibold">{player.gems.toLocaleString()}</dd>
               </div>
               <div>
-                <dt className="text-tertiary">Lifetime spend</dt>
-                <dd className="text-primary mt-1 font-semibold">${player.lifetimeSpend.toFixed(2)}</dd>
-              </div>
-              <div>
                 <dt className="text-tertiary">Segment</dt>
                 <dd className="text-primary mt-1 font-semibold">{player.segment}</dd>
               </div>
@@ -84,11 +85,8 @@ export function PlayerLookup({ players, onReviewPlayer }: PlayerLookupProps) {
                 <dt className="text-tertiary">Country</dt>
                 <dd className="text-primary mt-1 font-semibold">{player.country}</dd>
               </div>
-              <div className="sm:col-span-2">
-                <dt className="text-tertiary">Last Login</dt>
-                <dd className="text-primary mt-1 font-semibold">{player.lastLogin}</dd>
-              </div>
             </dl>
+
             {player.riskFlags.length > 0 ? (
               <div className="mt-4 flex flex-wrap gap-2">
                 {player.riskFlags.map((flag) => (
@@ -96,6 +94,58 @@ export function PlayerLookup({ players, onReviewPlayer }: PlayerLookupProps) {
                 ))}
               </div>
             ) : null}
+
+            <div className="mt-5 grid gap-4">
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <ReceiptText className="h-4 w-4" style={{ color: 'var(--success)' }} />
+                  <h4 className="text-primary font-semibold">Purchase and refund history</h4>
+                </div>
+                <div className="space-y-2">
+                  {player.purchaseHistory.length > 0 ? player.purchaseHistory.map((purchase) => (
+                    <div key={purchase.id} className="compact-row">
+                      <div>
+                        <p className="text-primary font-semibold">{purchase.sku}</p>
+                        <p className="text-tertiary text-xs">{purchase.time}</p>
+                      </div>
+                      <span className={purchase.status === 'refunded' ? 'badge badge-warning' : 'badge badge-success'}>
+                        ${purchase.net.toFixed(2)} {purchase.status}
+                      </span>
+                    </div>
+                  )) : <p className="text-secondary text-sm">No purchase history.</p>}
+                </div>
+              </div>
+
+              <div>
+                <div className="mb-3 flex items-center gap-2">
+                  <Coins className="h-4 w-4" style={{ color: 'var(--warning)' }} />
+                  <h4 className="text-primary font-semibold">Currency ledger</h4>
+                </div>
+                <div className="space-y-2">
+                  {player.currencyLedger.map((entry) => (
+                    <div key={entry.id} className="compact-row">
+                      <div>
+                        <p className="text-primary font-semibold">{entry.direction} {entry.amount.toLocaleString()} {entry.currency}</p>
+                        <p className="text-tertiary text-xs">{entry.source} at {entry.time}</p>
+                      </div>
+                      <span className="badge">{entry.balanceAfter.toLocaleString()}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <h4 className="text-primary font-semibold">Event exposure</h4>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {player.eventExposure.map((exposure) => (
+                    <span key={`${exposure.eventKey}-${exposure.variant}`} className="badge">
+                      {exposure.eventKey}: {exposure.variant}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <button type="button" className="secondary-button mt-5 w-full" onClick={() => onReviewPlayer(player)}>
               <ShieldCheck className="h-4 w-4" />
               Add Review Note

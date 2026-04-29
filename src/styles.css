@@ -266,4 +266,95 @@ input:focus-visible,
     background: var(--panel);
     border-color: var(--line-strong);
   }
+
+  .command-strip {
+    @apply mt-6;
+  }
+
+  .inbox-item,
+  .analytics-block,
+  .analytics-chart,
+  .variant-row,
+  .mini-stat {
+    @apply min-w-0 rounded-lg border p-4;
+    background: var(--panel-muted);
+    border-color: var(--line);
+  }
+
+  .mini-stat {
+    @apply p-3;
+  }
+
+  .compact-row {
+    @apply flex min-w-0 items-center justify-between gap-3 rounded-lg border p-3;
+    background: color-mix(in oklch, var(--panel-raised) 70%, transparent);
+    border-color: var(--line);
+  }
+
+  .alert-row {
+    @apply flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-semibold;
+  }
+
+  .alert-warning {
+    border-color: color-mix(in oklch, var(--warning) 42%, transparent);
+    background: color-mix(in oklch, var(--warning) 12%, transparent);
+    color: var(--warning);
+  }
+
+  .alert-success {
+    border-color: color-mix(in oklch, var(--success) 42%, transparent);
+    background: color-mix(in oklch, var(--success) 12%, transparent);
+    color: var(--success);
+  }
+
+  .config-diff {
+    @apply overflow-hidden rounded-lg border text-xs;
+    border-color: var(--line);
+  }
+
+  .config-diff-row {
+    @apply grid gap-2 border-b px-3 py-2 last:border-b-0 sm:grid-cols-[minmax(0,1.4fr)_auto_auto_auto];
+    border-color: var(--line);
+    background: color-mix(in oklch, var(--panel-raised) 70%, transparent);
+  }
+
+  .table-heading {
+    @apply pb-3 pr-4 text-xs font-semibold uppercase text-tertiary;
+  }
+
+  .meter {
+    @apply h-2 overflow-hidden rounded-full;
+    background: color-mix(in oklch, var(--fg-subtle) 18%, transparent);
+  }
+
+  .meter span {
+    @apply block h-full rounded-full;
+    background: var(--accent);
+  }
+
+  .tab-bar {
+    @apply flex gap-2 overflow-x-auto rounded-lg border p-1;
+    background: var(--panel-muted);
+    border-color: var(--line);
+  }
+
+  .tab-button {
+    @apply min-h-10 whitespace-nowrap rounded-md px-4 text-sm font-semibold transition duration-200;
+    color: var(--fg-muted);
+  }
+
+  .tab-button:hover {
+    color: var(--fg);
+    background: color-mix(in oklch, var(--panel-raised) 76%, var(--accent));
+  }
+
+  .tab-button-active {
+    color: var(--accent-ink);
+    background: var(--accent);
+  }
+
+  .tab-button-active:hover {
+    color: var(--accent-ink);
+    background: var(--accent-strong);
+  }
 }

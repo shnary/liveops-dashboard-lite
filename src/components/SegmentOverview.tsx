@@ -40,8 +40,16 @@ export function SegmentOverview({ segments }: SegmentOverviewProps) {
                 <dd className="text-primary mt-1 font-semibold">{segment.d1Retention}</dd>
               </div>
               <div>
+                <dt className="text-tertiary">D7</dt>
+                <dd className="text-primary mt-1 font-semibold">{segment.d7Retention}</dd>
+              </div>
+              <div>
                 <dt className="text-tertiary">ARPDAU</dt>
                 <dd className="text-primary mt-1 font-semibold">{segment.arpdau}</dd>
+              </div>
+              <div>
+                <dt className="text-tertiary">Payer conversion</dt>
+                <dd className="text-primary mt-1 font-semibold">{segment.payerConversion}</dd>
               </div>
               <div className="col-span-2">
                 <dt className="text-tertiary">Active offer</dt>
@@ -53,13 +61,16 @@ export function SegmentOverview({ segments }: SegmentOverviewProps) {
       </div>
 
       <div className="mt-5 hidden overflow-x-auto md:block">
-        <table className="w-full min-w-[680px] text-left text-sm">
+        <table className="w-full min-w-[900px] text-left text-sm">
           <thead>
             <tr className="border-b" style={{ borderColor: 'var(--line)' }}>
               <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">Segment</th>
               <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">Players</th>
               <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">D1</th>
+              <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">D7</th>
+              <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">D30</th>
               <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">ARPDAU</th>
+              <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">Payer conv.</th>
               <th className="pb-3 pr-4 text-xs font-semibold uppercase text-tertiary">Active offer</th>
               <th className="pb-3 text-xs font-semibold uppercase text-tertiary">Priority</th>
             </tr>
@@ -70,7 +81,10 @@ export function SegmentOverview({ segments }: SegmentOverviewProps) {
                 <td className="py-3 pr-4 font-semibold text-primary">{segment.name}</td>
                 <td className="py-3 pr-4 text-secondary">{segment.players.toLocaleString()}</td>
                 <td className="py-3 pr-4 text-secondary">{segment.d1Retention}</td>
+                <td className="py-3 pr-4 text-secondary">{segment.d7Retention}</td>
+                <td className="py-3 pr-4 text-secondary">{segment.d30Retention}</td>
                 <td className="py-3 pr-4 text-secondary">{segment.arpdau}</td>
+                <td className="py-3 pr-4 text-secondary">{segment.payerConversion}</td>
                 <td className="py-3 pr-4 text-secondary">{segment.liveOffer}</td>
                 <td className="py-3">
                   <span className={`badge ${priorityBadge[segment.priority]}`}>{segment.priority}</span>

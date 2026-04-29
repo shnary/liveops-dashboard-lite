@@ -24,7 +24,17 @@ function isOperationsState(value: unknown): value is OperationsState {
     && Array.isArray(candidate.events)
     && Array.isArray(candidate.players)
     && Array.isArray(candidate.segments)
-    && Array.isArray(candidate.auditLog);
+    && Array.isArray(candidate.auditLog)
+    && Array.isArray(candidate.rawEvents)
+    && Array.isArray(candidate.kpiSnapshots)
+    && Array.isArray(candidate.cohorts)
+    && Array.isArray(candidate.economy)
+    && Array.isArray(candidate.monetization)
+    && Array.isArray(candidate.funnels)
+    && Array.isArray(candidate.experiments)
+    && Array.isArray(candidate.dataQuality)
+    && Array.isArray(candidate.alerts)
+    && Array.isArray(candidate.offers);
 }
 
 export const localOperationsDataSource: OperationsDataSource = {
@@ -65,7 +75,16 @@ export function resetOperationsState(): OperationsState {
   return operationsDataSource.reset();
 }
 
-export function createAuditEntry(action: string, detail: string, severity: AuditEntry['severity'] = 'info'): AuditEntry {
+export function createAuditEntry(
+  action: string,
+  detail: string,
+  severity: AuditEntry['severity'] = 'info',
+  entityType: AuditEntry['entityType'] = 'workspace',
+  entityId = 'local-workspace',
+  reason = 'Local operator action.',
+  before?: string,
+  after?: string,
+): AuditEntry {
   const now = new Date();
 
   return {
@@ -81,5 +100,11 @@ export function createAuditEntry(action: string, detail: string, severity: Audit
     action,
     detail,
     severity,
+    entityType,
+    entityId,
+    reason,
+    approval: 'local.operator',
+    before,
+    after,
   };
 }
